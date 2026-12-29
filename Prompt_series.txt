@@ -1,0 +1,47 @@
+Task 1. Install ADK and set up your environment
+Open the Cloud Shell Terminal.
+Update your PATH environment variable and install ADK by running the following commands in the Cloud Shell Terminal:
+export PATH=$PATH:"/home/${USER}/.local/bin"
+python3 -m pip install google-adk
+
+
+To authenticate to Google Cloud and set up credentials for your project and user, run the following command:
+gcloud auth application-default login
+
+
+Download the source code for the lab:
+gcloud storage cp gs://-bucket/adk_project.zip .
+unzip adk_project.zip
+cd adk_project
+pip install -r requirements.txt
+
+
+Navigate to adk_project/my_google_search_agent
+Configure the environment (.env) to use Gemini platform with your provided Project ID and global location.
+GOOGLE_GENAI_USE_VERTEXAI=true
+GOOGLE_CLOUD_PROJECT=qwiklabs-gcp-03-f1695d95b143
+GOOGLE_CLOUD_LOCATION=global
+MODEL=gemini-3.8-flash
+
+
+Modify agent.py to enable the google_search tool. (Tip: Pass tools=[google_search] in the Agent definition).
+Navigate back to the project root and launch the ADK Dev UI (adk web).
+cd ~/adk_project
+adk web --allow_origins "regex:https://.*\.cloudshell\.dev"
+
+
+Navigate to adk_project/geo_validator.
+Modify agent.py to:
+Define a Pydantic model CountryCapital (Tip: inherit from BaseModel and define a field capital: str).
+Enforce this schema by passing it as the output_schema argument in the Agent definition.
+Disable transfers by setting disallow_transfer_to_parent=True and disallow_transfer_to_peers=True in the agent definition.
+Set Model: Ensure you use the latest Flash model: model_name
+Run the agent programmatically: 
+python3 geo_validator/agent.py
+
+
+Navigate to adk_project/llm_auditor.
+Modify agent.py to enable the reviser_agent. The pipeline currently only has a critic; you need to uncomment the reviser import and add it to the sub_agents list.
+Navigate back to the project root and launch the ADK Dev UI:
+cd ~/adk_project
+adk web --allow_origins "regex:https://.*\.cloudshell\.dev"
