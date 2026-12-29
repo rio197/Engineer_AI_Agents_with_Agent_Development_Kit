@@ -17,7 +17,6 @@ from pydantic import BaseModel
 class CountryCapital(BaseModel):
     capital: str
 
-
 # 1. Load environment variables from the agent directory's .env file
 load_dotenv()
 google_cloud_project = os.getenv("GOOGLE_CLOUD_PROJECT")
